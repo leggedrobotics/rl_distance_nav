@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <!-- Primary Meta Tags -->
+  <meta name="title" content="VLD: Visual Learned Distance as an Interface for Reinforcement Learning Navigation - Lazar Milikic, Manthan Patel, and Jonas Frey">
+  <meta name="description" content="Visual Learned Distance connects perception learned from video to RL navigation through a scalar goal distance. GeoNoise enables zero-shot deployment, with 22/25 successful physical-robot trials.">
+  <meta name="keywords" content="image-goal navigation, reinforcement learning, self-supervised learning, temporal distance, GeoNoise">
+  <meta name="author" content="Lazar Milikic, Manthan Patel, Jonas Frey">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="English">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ETH Zurich (Robotic Systems Lab—RSL), EPFL">
+  <meta property="og:title" content="VLD: Visual Learned Distance as an Interface for Reinforcement Learning Navigation">
+  <meta property="og:description" content="Visual Learned Distance connects perception learned from video to RL navigation through a scalar goal distance. GeoNoise enables zero-shot deployment, with 22/25 successful physical-robot trials.">
+  <meta property="og:url" content="https://leggedrobotics.github.io/rl_distance_nav">
+  <meta property="og:image" content="https://leggedrobotics.github.io/rl_distance_nav/assets/camera-ready/overview.png">
+  <meta property="og:image:width" content="2200">
+  <meta property="og:image:height" content="879">
+  <meta property="og:image:alt" content="VLD: Visual Learned Distance as an Interface for Reinforcement Learning Navigation - Research Preview">
+  <meta property="article:author" content="Lazar Milikic">
+  <meta property="article:section" content="Research">
+  <meta property="article:tag" content="vision-based navigation">
+  <meta property="article:tag" content="reinforcement learning">
+  <meta property="article:tag" content="self-supervised learning">
+
+  <!-- Academic/Research Specific -->
+  <meta name="citation_title" content="VLD: Visual Learned Distance as an Interface for Reinforcement Learning Navigation">
+  <meta name="citation_author" content="Milikic, Lazar">
+  <meta name="citation_author" content="Patel, Manthan">
+  <meta name="citation_author" content="Frey, Jonas">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_conference_title" content="SISREN Workshop on Spatial Intelligence and Structured Reasoning for Embodied Navigation at CoRL 2026">
+  <meta name="citation_pdf_url" content="https://leggedrobotics.github.io/rl_distance_nav/assets/camera-ready/vld-corl-2026-camera-ready.pdf">
+  
+  <!-- Additional SEO -->
+  <meta name="theme-color" content="#2563eb">
+  <meta name="msapplication-TileColor" content="#2563eb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+  <title>VLD: Visual Learned Distance as an Interface for Reinforcement Learning Navigation - Milikic, Patel, Frey | Academic Research</title>
+  
+  <!-- Favicon and App Icons -->
+  <!-- <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
+  <link rel="apple-touch-icon" href="static/images/favicon.ico"> -->
+  
+  <!-- Critical CSS - Load synchronously -->
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <link rel="stylesheet" href="assets/camera-ready/site.css">
+  
+  <!-- Non-critical CSS - Load asynchronously -->
+  <link rel="preload" href="static/css/bulma-carousel.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  
+  <!-- Fallback for browsers that don't support preload -->
+  <noscript>
+    <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  </noscript>
+  
+  <!-- Fonts - Optimized loading -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Defer non-critical JavaScript -->
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script defer src="static/js/bulma-carousel.min.js"></script>
+  <script defer src="static/js/index.js?v=20260424"></script>
+  <script defer src="assets/camera-ready/site.js"></script>
+  <!-- Structured Data for Academic Papers -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "VLD: Visual Learned Distance as an Interface for Reinforcement Learning Navigation",
+  "description": "Visual Learned Distance connects perception learned from video to RL navigation through a scalar goal distance. GeoNoise enables zero-shot deployment, with 22/25 successful physical-robot trials.",
+  "abstract": "Training end-to-end policies from image data to directly predict navigation actions for robotic systems has proven inherently difficult. Existing approaches often suffer from either the sim-to-real gap during policy transfer or limited action-labeled training data. To address this problem, we introduce Visual Learned Distance (VLD), a scalable framework for image-goal navigation that decouples perception learning from policy learning. We first train a self-supervised distance-to-goal predictor on about 3,000 hours of internet-scale and simulated video, providing a distance signal that a reinforcement learning (RL) policy can minimize. The RL policy is trained separately in simulation using privileged geometric distances perturbed by GeoNoise, a learned noise model that reproduces the viewpoint- and overlap-dependent errors of the trained distance predictor. At deployment, the policy consumes VLD predictions zero-shot, without retraining, inheriting “where to go” from large-scale visual training while retaining the robust navigation behaviors learned in simulation. This error modeling is key to the transfer: with VLD inputs, GeoNoise-trained policies reach 58.7% success on HM3D and 76.2% on Gibson, whereas policies trained with generic temporally correlated noise collapse to 4.9% and 11.5%. On a physical robot, the VLD-driven policy succeeds in 88% of trials, compared with 60% for a strong end-to-end image-goal baseline that outperforms it in simulation. Our decoupled design thus provides an alternative and scalable path toward reliable navigation policies that transfer from simulation to the real world.",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Lazar Milikic",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "EPFL"
+      }
+    },
+    {
+      "@type": "Person",
+      "name": "Manthan Patel",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "ETH Zurich"
+      }
+    },
+    {
+      "@type": "Person",
+      "name": "Jonas Frey",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "University of California, Berkeley"
+      }
+    }
+  ],
+  "dateModified": "2026-11-06",
+  "creativeWorkStatus": "Accepted at SISREN Workshop at CoRL 2026",
+  "url": "https://leggedrobotics.github.io/rl_distance_nav/",
+  "sameAs": "https://openreview.net/forum?id=rgHBhalQo6",
+  "image": "https://leggedrobotics.github.io/rl_distance_nav/assets/camera-ready/overview.png",
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://leggedrobotics.github.io/rl_distance_nav/assets/camera-ready/vld-corl-2026-camera-ready.pdf",
+    "encodingFormat": "application/pdf"
+  },
+  "keywords": [
+    "image-goal navigation",
+    "reinforcement learning",
+    "self-supervised learning",
+    "temporal distance",
+    "GeoNoise"
+  ],
+  "isAccessibleForFree": true
+}
+</script>
+  
+  <!-- Website/Organization Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Robotic Systems Lab (RSL), ETH Zurich",
+    "url": "https://rsl.ethz.ch",
+    "logo": "https://leggedrobotics.github.io/rl_distance_nav/static/images/favicon.ico",
+    "sameAs": [
+      "https://twitter.com/leggedrobotics",
+      "https://github.com/leggedrobotics"
+    ]
+  }
+  </script>
+</head>
+<body><button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top"><i class="fas fa-chevron-up"></i></button>
+<main id="main-content"><section class="hero publication-hero"><div class="hero-body"><div class="container is-max-desktop has-text-centered">
+<h1 class="title is-1 publication-title">VLD: Visual Learned Distance as an Interface for Reinforcement Learning Navigation</h1>
+<div class="is-size-5 publication-authors"><span class="author-block"><a href="https://lemmy00.github.io/resume/" target="_blank" rel="noopener">Lazar Milikic</a><sup>1</sup>,</span>
+<span class="author-block"><a href="https://manthan99.github.io/" target="_blank" rel="noopener">Manthan Patel</a><sup>2</sup>,</span>
+<span class="author-block"><a href="https://jonasfrey96.github.io/" target="_blank" rel="noopener">Jonas Frey</a><sup>3</sup></span></div>
+<div class="publication-authors"><sup>1</sup>EPFL &nbsp; <sup>2</sup>ETH Zurich &nbsp; <sup>3</sup>University of California, Berkeley</div>
+<p class="research-origin">Work conducted at the Robotic Systems Lab, ETH Zurich.</p>
+<div class="publication-links">
+<span class="link-block"><a href="https://arxiv.org/abs/2512.07976" target="_blank" rel="noopener" class="external-link button is-normal is-rounded is-dark"><span class="icon"><i class="ai ai-arxiv"></i></span><span>arXiv</span></a></span>
+<span class="link-block"><a href="https://github.com/leggedrobotics/rl_distance_nav" target="_blank" rel="noopener" class="external-link button is-normal is-rounded is-dark"><span class="icon"><i class="fab fa-github"></i></span><span>Code</span></a></span></div>
+<div class="publication-venue"><a href="https://sisren-embodied-nav.github.io/" target="_blank" rel="noopener">SISREN Workshop at CoRL 2026</a></div>
+<nav class="page-sections" aria-label="Page sections"><a href="#method">Method</a><a href="#distance">Distance quality</a><a href="#policy">Simulation</a><a href="#real-world-experiments">Physical robot</a><a href="#demonstrations">Videos</a></nav>
+</div></div></section><section class="section" id="overview"><div class="container is-max-desktop content"><h2 class="title is-3">Perception from video, control from simulation</h2><p class="overview-lead">A scalar goal distance connects perception learned from video to control learned in simulation.</p><figure class="paper-figure "><a href="assets/camera-ready/overview.png" target="_blank" rel="noopener" aria-label="Open full-size VLD overview"><img src="assets/camera-ready/overview.png" width="2200" height="879" loading="lazy" decoding="async" alt="VLD overview"></a><figcaption><strong>Training:</strong> VLD learns temporal distance from about 3,000 hours of video. RL learns control separately using simulator distances perturbed by GeoNoise. <strong>Deployment:</strong> VLD replaces GeoNoise with policy weights fixed.</figcaption></figure><p class="main-result"><strong>Physical robot: 22/25 successful trials (88%)</strong> with VLD + GeoNoise, compared with 15/25 (60%) for FGPrompt-EF.</p></div></section><section class="section hero is-light" id="abstract"><div class="container is-max-desktop content"><h2 class="title is-3">Abstract</h2><p>Training end-to-end policies from image data to directly predict navigation actions for robotic systems has proven inherently difficult. Existing approaches often suffer from either the sim-to-real gap during policy transfer or limited action-labeled training data. To address this problem, we introduce Visual Learned Distance (VLD), a scalable framework for image-goal navigation that decouples perception learning from policy learning. We first train a self-supervised distance-to-goal predictor on about 3,000 hours of internet-scale and simulated video, providing a distance signal that a reinforcement learning (RL) policy can minimize. The RL policy is trained separately in simulation using privileged geometric distances perturbed by GeoNoise, a learned noise model that reproduces the viewpoint- and overlap-dependent errors of the trained distance predictor. At deployment, the policy consumes VLD predictions zero-shot, without retraining, inheriting “where to go” from large-scale visual training while retaining the robust navigation behaviors learned in simulation.</p><p>This error modeling is key to the transfer: with VLD inputs, GeoNoise-trained policies reach 58.7% success on HM3D and 76.2% on Gibson, whereas policies trained with generic temporally correlated noise collapse to 4.9% and 11.5%. On a physical robot, the VLD-driven policy succeeds in 88% of trials, compared with 60% for a strong end-to-end image-goal baseline that outperforms it in simulation. Our decoupled design thus provides an alternative and scalable path toward reliable navigation policies that transfer from simulation to the real world.</p></div></section><section class="section" id="method"><div class="container is-max-desktop content"><h2 class="title is-3">Visual Learned Distance and GeoNoise</h2><p>VLD takes the current camera view and a goal image and predicts temporal distance in video steps, together with an auxiliary confidence score. Frame separation supplies supervision without action labels.</p><figure class="paper-figure "><a href="assets/camera-ready/architecture.png" target="_blank" rel="noopener" aria-label="Open full-size Image-goal VLD architecture"><img src="assets/camera-ready/architecture.png" width="2200" height="637" loading="lazy" decoding="async" alt="Image-goal VLD architecture"></a><figcaption>A shared frozen DINOv2 encoder represents the current view and goal image. A Transformer decoder attends from observation queries to goal tokens. Two MLP heads predict temporal distance and auxiliary confidence.</figcaption></figure>
+<h3 class="title is-5">Learning from video</h3><p>Training combines synthetic HM3D trajectories, in-the-wild walking videos, and robot embodiment datasets, totaling about 3,000 hours. An inlier–outlier Gaussian-mixture loss down-weights uncertain pairs. Negative pairs from different trajectories are assigned the maximum temporal distance. Confidence assists predictor training and analysis.</p>
+<h3 class="title is-5">Learning control in simulation</h3><p>The goal reaches the default navigation policy through <strong>distance alone</strong>. The policy also receives obstacle-awareness features and motion-state inputs. An LSTM maintains memory, and PPO trains the policy on HM3D and Gibson.</p>
+<p><strong>GeoNoise</strong> learns how VLD predictions vary with visual overlap and relative camera pose. A small network supplies predictor-like distances during RL training, without running VLD in the simulation loop. At deployment, VLD replaces this training signal <strong>zero-shot, without retraining the policy</strong>. Confidence as a policy input is an optional ablation, rather than the default.</p></div></section><section class="section hero is-light" id="distance"><div class="container is-max-desktop content"><h2 class="title is-3">Distance quality across environments</h2><p>Useful distance predictions should order near and far goals consistently. We measure this with <strong>Kendall’s τ</strong> on held-out trajectories at several temporal horizons. VLD trained on all sources gives the strongest real-world ordering while retaining strong Habitat performance. Gibson scenes are never used to train VLD.</p><p class="table-caption">Table 1. Ordinal consistency (Kendall’s τ, higher is better) on held-out trajectories. Horizons are temporal steps.</p><div class="table-scroll" role="region" aria-label="Table 1" tabindex="0"><table class="results-table results-wide" data-paper-table="ordinal"><caption class="is-sr-only">Table 1. Ordinal consistency (Kendall’s τ, higher is better) on held-out trajectories. Horizons are temporal steps.</caption><thead><tr><th rowspan="2" scope="col">Model</th><th colspan="3" scope="colgroup">HM3D</th><th colspan="3" scope="colgroup">Gibson</th><th colspan="2" scope="colgroup">In-the-wild</th><th colspan="2" scope="colgroup">Robot video</th></tr><tr><th scope="col">20</th><th scope="col">50</th><th scope="col">100</th><th scope="col">20</th><th scope="col">50</th><th scope="col">100</th><th scope="col">50</th><th scope="col">100</th><th scope="col">50</th><th scope="col">100</th></tr></thead><tbody><tr><th scope="row">ViNT</th><td>0.40</td><td>0.35</td><td>0.28</td><td>0.53</td><td>0.41</td><td>0.39</td><td>0.35</td><td>0.25</td><td>0.41</td><td>0.32</td></tr><tr><th scope="row">ViNT-Tuned</th><td>0.67</td><td>0.56</td><td>0.48</td><td>0.78</td><td>0.65</td><td>0.64</td><td>0.40</td><td>0.29</td><td>0.48</td><td>0.37</td></tr><tr><th scope="row">VIP</th><td>0.29</td><td>0.19</td><td>0.17</td><td>0.39</td><td>0.30</td><td>0.29</td><td>0.28</td><td>0.20</td><td>0.43</td><td>0.33</td></tr><tr><th scope="row">VIP-Nav</th><td>0.55</td><td>0.45</td><td>0.38</td><td>0.65</td><td>0.51</td><td>0.50</td><td>0.32</td><td>0.23</td><td>0.46</td><td>0.39</td></tr><tr><th scope="row">VIP-DINOv2</th><td>0.42</td><td>0.45</td><td>0.40</td><td>0.62</td><td>0.52</td><td>0.51</td><td>0.42</td><td>0.30</td><td>0.52</td><td>0.44</td></tr><tr><th scope="row">VLD (synthetic)</th><td>0.81</td><td>0.71</td><td>0.62</td><td>0.84</td><td>0.74</td><td>0.71</td><td>0.44</td><td>0.31</td><td>0.58</td><td>0.48</td></tr><tr><th scope="row">VLD (real-world)</th><td>0.10</td><td>0.07</td><td>0.07</td><td>0.12</td><td>0.10</td><td>0.09</td><td>0.23</td><td>0.18</td><td>0.16</td><td>0.14</td></tr><tr class="result-highlight"><th scope="row">VLD (all)</th><td>0.82</td><td>0.70</td><td>0.61</td><td>0.84</td><td>0.73</td><td>0.71</td><td>0.69</td><td>0.61</td><td>0.73</td><td>0.63</td></tr></tbody></table></div>
+<h3 class="title is-5">Responses to emerging goal cues</h3><p>These are recorded predictor evaluations: each observation is compared with a fixed final-frame goal image. The original red annotations link visible goal cues to rising confidence and falling predicted distance. Confidence is auxiliary; the default navigation policy receives the goal through distance.</p><figure class="paper-figure "><a href="assets/camera-ready/goal-cues-habitat.png" target="_blank" rel="noopener" aria-label="Open full-size Annotated chair-goal predictor evaluation in Habitat"><img src="assets/camera-ready/goal-cues-habitat.png" width="2200" height="826" loading="lazy" decoding="async" alt="Annotated chair-goal predictor evaluation in Habitat"></a><figcaption><strong>Habitat:</strong> the chair goal becomes visible as the camera enters the room. Red circles and arrows preserve the original annotations from Figure 3.</figcaption></figure><figure class="paper-figure "><a href="assets/camera-ready/goal-cues-real.png" target="_blank" rel="noopener" aria-label="Open full-size Annotated pedestrian-goal predictor evaluation in real-world video"><img src="assets/camera-ready/goal-cues-real.png" width="2200" height="841" loading="lazy" decoding="async" alt="Annotated pedestrian-goal predictor evaluation in real-world video"></a><figcaption><strong>Real-world video:</strong> the pedestrian in the goal image appears with a small visual footprint. These curves evaluate the predictor, rather than a policy rollout.</figcaption></figure></div></section><section class="section" id="policy"><div class="container is-max-desktop content"><h2 class="title is-3">Zero-shot substitution in simulation</h2><p>The decisive test is whether a policy trained with a privileged signal can navigate after that signal is replaced by a learned predictor. With VLD inputs, <strong>GeoNoise reaches 58.7% success on HM3D and 76.2% on Gibson</strong>. Policies trained with generic temporally correlated Ornstein–Uhlenbeck (OU) noise fall to 4.9% and 11.5% under the same substitution.</p><p class="table-caption">Table 2. Image-goal navigation after predictor substitution. SPL is in [0, 1]. Distance-policy weights stay fixed during substitution. Direct VLD training and FGPrompt-EF are separate baselines.</p><div class="table-scroll" role="region" aria-label="Table 2" tabindex="0"><table class="results-table" data-paper-table="transfer"><caption class="is-sr-only">Table 2. Image-goal navigation after predictor substitution. SPL is in [0, 1]. Distance-policy weights stay fixed during substitution. Direct VLD training and FGPrompt-EF are separate baselines.</caption><thead><tr><th rowspan="2" scope="col">Training</th><th rowspan="2" scope="col">At deployment</th><th colspan="2" scope="colgroup">HM3D</th><th colspan="2" scope="colgroup">Gibson</th></tr><tr><th scope="col">SR (%) ↑</th><th scope="col">SPL ↑</th><th scope="col">SR (%) ↑</th><th scope="col">SPL ↑</th></tr></thead><tbody><tr class="result-highlight"><th scope="row">GeoNoise</th><td>VLD</td><td>58.7</td><td>0.283</td><td>76.2</td><td>0.422</td></tr><tr><th scope="row">GeoNoise + confidence</th><td>VLD</td><td>52.1</td><td>0.225</td><td>68.2</td><td>0.386</td></tr><tr><th scope="row">OU noise</th><td>VLD</td><td>4.9</td><td>0.011</td><td>11.5</td><td>0.040</td></tr><tr><th scope="row">OU noise + confidence</th><td>VLD</td><td>16.5</td><td>0.078</td><td>47.1</td><td>0.315</td></tr><tr><th scope="row">GeoNoise</th><td>ViNT-Tuned</td><td>37.6</td><td>0.143</td><td>60.5</td><td>0.256</td></tr><tr><th scope="row">GeoNoise</th><td>VIP-Nav</td><td>15.1</td><td>0.038</td><td>27.9</td><td>0.115</td></tr><tr><th scope="row">RL with VLD inputs</th><td>VLD</td><td>30.8</td><td>0.186</td><td>56.6</td><td>0.423</td></tr><tr><th scope="row">FGPrompt-EF (end-to-end)</th><td>Goal image</td><td>71.6</td><td>0.393</td><td>91.1</td><td>0.588</td></tr></tbody></table></div>
+<p>FGPrompt-EF, evaluated using its released checkpoint, performs better in simulation: 71.6% on HM3D and 91.1% on Gibson. The ranking reverses in the physical-robot evaluation below. Training RL directly with VLD inputs reaches 30.8% and 56.6%, while requiring VLD inference during simulation training.</p>
+<details class="additional-results"><summary>Results with privileged training inputs</summary><p class="table-caption">Privileged-input evaluation. Each policy uses its training signal. High success here does not guarantee transfer to a learned predictor.</p><div class="table-scroll" role="region" aria-label="Privileged-input evaluation" tabindex="0"><table class="results-table" data-paper-table="privileged"><caption class="is-sr-only">Privileged-input evaluation. Each policy uses its training signal. High success here does not guarantee transfer to a learned predictor.</caption><thead><tr><th rowspan="2" scope="col">Training signal</th><th colspan="2" scope="colgroup">HM3D</th><th colspan="2" scope="colgroup">Gibson</th></tr><tr><th scope="col">SR (%) ↑</th><th scope="col">SPL ↑</th><th scope="col">SR (%) ↑</th><th scope="col">SPL ↑</th></tr></thead><tbody><tr><th scope="row">GT distance (no noise)</th><td>94.7</td><td>0.582</td><td>95.8</td><td>0.610</td></tr><tr><th scope="row">GeoNoise</th><td>90.2</td><td>0.512</td><td>92.2</td><td>0.597</td></tr><tr><th scope="row">GeoNoise + confidence</th><td>88.9</td><td>0.499</td><td>89.9</td><td>0.581</td></tr><tr><th scope="row">OU noise</th><td>94.4</td><td>0.543</td><td>94.5</td><td>0.646</td></tr><tr><th scope="row">OU noise + confidence</th><td>95.6</td><td>0.601</td><td>97.3</td><td>0.721</td></tr></tbody></table></div></details><figure class="paper-figure noise-figure"><a href="assets/camera-ready/noise-example.png" target="_blank" rel="noopener" aria-label="Open full-size Original noise-model trajectory example"><img src="assets/camera-ready/noise-example.png" width="2201" height="1312" loading="lazy" decoding="async" alt="Original noise-model trajectory example"></a><figcaption><strong>One trajectory example:</strong> GeoNoise (green) follows VLD’s (orange) broad scale and trend, while OU-noised distances (red) differ. GT (blue) is temporal ground truth. The substitution table provides the quantitative comparison; additional trajectories appear in the paper appendix.</figcaption></figure></div></section><section class="section hero is-light" id="real-world-experiments"><div class="container is-max-desktop content"><h2 class="title is-3">Physical-robot deployment</h2><p>We deploy VLD + GeoNoise and FGPrompt-EF on a <strong>TurtleBot4-Light</strong> in one indoor environment, without real-world fine-tuning. Five image-specified goals are evaluated with <strong>five trials per goal and method</strong>, for 25 trials per method. Each task begins with the goal out of view, and two tasks require moving through multiple rooms.</p><p class="table-caption">Table 3. Successful trials out of five per task, 25 per method. Tasks run in sequence from start S through goals G1–G5.</p><div class="table-scroll" role="region" aria-label="Table 3" tabindex="0"><table class="results-table" data-paper-table="robot"><caption class="is-sr-only">Table 3. Successful trials out of five per task, 25 per method. Tasks run in sequence from start S through goals G1–G5.</caption><thead><tr><th scope="col">Method</th><th scope="col">S → G1</th><th scope="col">G1 → G2</th><th scope="col">G2 → G3</th><th scope="col">G3 → G4</th><th scope="col">G4 → G5</th><th scope="col">Overall</th></tr></thead><tbody><tr class="result-highlight"><th scope="row">VLD + GeoNoise</th><td>5/5</td><td>4/5</td><td>4/5</td><td>4/5</td><td>5/5</td><td>22/25 (88%)</td></tr><tr><th scope="row">FGPrompt-EF</th><td>0/5</td><td>2/5</td><td>3/5</td><td>5/5</td><td>5/5</td><td>15/25 (60%)</td></tr></tbody></table></div><figure class="paper-figure "><a href="assets/camera-ready/real-world.png" target="_blank" rel="noopener" aria-label="Open full-size Physical-robot trajectory comparison"><img src="assets/camera-ready/real-world.png" width="2200" height="524" loading="lazy" decoding="async" alt="Physical-robot trajectory comparison"></a><figcaption>Both policies observe the printer goal. VLD + GeoNoise (top, blue) approaches as predicted distance drops, while FGPrompt-EF (bottom, green) initially moves in the opposite direction.</figcaption></figure><p>VLD + GeoNoise succeeds in <strong>22/25 trials (88%)</strong>, compared with <strong>15/25 (60%)</strong> for FGPrompt-EF. VLD reaches every goal in at least four of five trials. This reverses the simulation ranking and supports the hypothesis that decoupling perception and control can improve sim-to-real robustness.</p></div></section><section class="section" id="demonstrations"><div class="container is-max-desktop content"><h2 class="title is-3">Recorded demonstrations</h2><p class="gallery-context">Browse predictor evaluations, navigation rollouts, and selected physical-robot episodes. The tables above report the complete camera-ready evaluations.</p><details class="supplementary-gallery" id="gallery-distance"><summary>Image-goal predictor evaluations</summary>    <!-- VIDEO GALLERY: DISTANCE PREDICTIONS -->
+    <section class="hero is-small" id="videos-distance">
+      <div class="hero-body">
+        <div class="container">
+          <!-- <h2 class="title is-3">Recorded image-goal predictor evaluations</h2> -->
+          <div class="section-kicker has-text-centered" style="margin-top:1rem; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.12em; color: var(--text-secondary);">
+              Videos
+          </div>
+          <h3 class="title is-5 has-text-centered">Recorded image-goal predictor evaluations</h3>
+          <p class="has-text-centered" style="max-width: 720px; margin: 0 auto 1.5rem; color: var(--text-secondary);">
+            Recorded predictor evaluations with image goals in Habitat and real-world video. Each observation is compared with a goal image; these are distinct from the navigation-policy rollouts below.
+          </p>
+
+          <!-- HABITAT: IMAGE-GOAL -->
+          <h3 class="title is-6 has-text-centered" style="margin-top: 2rem; margin-bottom: -2rem; ">Habitat — image-goal distance predictions</h3>
+          <div id="habitat-image-carousel" class="carousel results-carousel has-flex-centered">
+            <!-- Each item is one video -->
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/habitat/0145_dist_vld_conf_found_100max_vint_dist_tuned_vip-resnet50-nav.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                Habitat Image-goal Example 1 (VLD vs. ViNT/VIP).
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/habitat/0317_dist_vld_conf_found_100max_vint_dist_tuned_vip-resnet50-nav.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                Habitat Image-goal Example 2 (VLD vs. ViNT/VIP).
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/habitat/0523_dist_vld_conf_found_100max_vint_dist_tuned_vip-resnet50-nav.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                Habitat Image-goal Example 3 (VLD vs. ViNT/VIP).
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/habitat/0849_dist_vld_conf_found_100max_vint_dist_tuned_vip-resnet50-nav.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                Habitat Image-goal Example 4 (VLD vs. ViNT/VIP).
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/habitat/0956_dist_vld_conf_found_100max_vint_dist_tuned_vip-resnet50-nav.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                Habitat Image-goal Example 5 (VLD vs. ViNT/VIP).
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/habitat/1009_dist_vld_conf_found_100max_vint_dist_tuned_vip-resnet50-nav.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                Habitat Image-goal Example 6 (VLD vs. ViNT/VIP).
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/habitat/1212_dist_vld_conf_found_100max_vint_dist_tuned_vip-resnet50-nav.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                Habitat Image-goal Example 7 (VLD vs. ViNT/VIP).
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/habitat/1403_dist_vld_conf_found_100max_vint_dist_tuned_vip-resnet50-nav.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                Habitat Image-goal Example 8 (VLD vs. ViNT/VIP).
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/habitat/1478_dist_vld_conf_found_100max_vint_dist_tuned_vip-resnet50-nav.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                Habitat Image-goal Example 9 (VLD vs. ViNT/VIP).
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/habitat/1685_dist_vld_conf_found_100max_vint_dist_tuned_vip-resnet50-nav.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                Habitat Image-goal Example 10 (VLD vs. ViNT/VIP).
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/habitat/1908_dist_vld_conf_found_100max_vint_dist_tuned_vip-resnet50-nav.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                Habitat Image-goal Example 11 (VLD vs. ViNT/VIP).
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/habitat/1990_dist_vld_conf_found_100max_vint_dist_tuned_vip-resnet50-nav.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                Habitat Image-goal Example 12 (VLD vs. ViNT/VIP).
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/habitat/2278_dist_vld_conf_found_100max_vint_dist_tuned_vip-resnet50-nav.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                Habitat Image-goal Example 13 (VLD vs. ViNT/VIP).
+              </h2>
+            </div>
+          </div>
+
+          <!-- REAL-WORLD: EMBODIMENT -->
+          <h3 class="title is-6 has-text-centered" style="margin-top: 2rem; margin-bottom: -2rem; ">Real-world — embodiment datasets</h3>
+          <div id="embodiment-carousel" class="carousel results-carousel has-flex-centered">
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/real_world/embodiment/gt_con-3_chunk0021_dist_vld_conf_found_100max_vint_dist_tuned_vip-resnet50-nav.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                Embodiment Image-goal Example 1 (VLD vs. ViNT/VIP).
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/real_world/embodiment/gt_eth-3_chunk0012_dist_vld_conf_found_100max_vint_dist_tuned_vip-resnet50-nav.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                Embodiment Image-goal Example 2 (VLD vs. ViNT/VIP).
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/real_world/embodiment/gt_kab-3_chunk0012_dist_vld_conf_found_100max_vint_dist_tuned_vip-resnet50-nav.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                Embodiment Image-goal Example 3 (VLD vs. ViNT/VIP).
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/real_world/embodiment/gt_kab-3_chunk0013_dist_vld_conf_found_100max_vint_dist_tuned_vip-resnet50-nav.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                Embodiment Image-goal Example 4 (VLD vs. ViNT/VIP).
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/real_world/embodiment/scand_A_Jackal_Library_Fountain_Thu_Nov_4_18_chunk0000_dist_vld_conf_found_100max_vint_dist_tuned_vip-resnet50-nav.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                Embodiment Image-goal Example 5 (VLD vs. ViNT/VIP).
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/real_world/embodiment/scand_A_Jackal_Speedway_Speedway_Fri_Oct_29_12_chunk0001_dist_vld_conf_found_100max_vint_dist_tuned_vip-resnet50-nav.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                Embodiment Image-goal Example 6 (VLD vs. ViNT/VIP).
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/real_world/embodiment/scand_A_Spot_Dobie_Littlefield_Wed_Nov_10_58_chunk0000_dist_vld_conf_found_100max_vint_dist_tuned_vip-resnet50-nav.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                Embodiment Image-goal Example 7 (VLD vs. ViNT/VIP).
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/real_world/embodiment/scand_A_Spot_JCL_JCL_Wed_Nov_10_66_chunk0000_dist_vld_conf_found_100max_vint_dist_tuned_vip-resnet50-nav.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                Embodiment Image-goal Example 8 (VLD vs. ViNT/VIP).
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/real_world/embodiment/scand_A_Spot_Parlin_Parlin_Wed_Nov_10_51_chunk0001_dist_vld_conf_found_100max_vint_dist_tuned_vip-resnet50-nav.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                Embodiment Image-goal Example 9 (VLD vs. ViNT/VIP).
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/real_world/embodiment/scand_A_Spot_Thompson_Butler_Sat_Nov_13_103_chunk0000_dist_vld_conf_found_100max_vint_dist_tuned_vip-resnet50-nav.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                Embodiment Image-goal Example 10 (VLD vs. ViNT/VIP).
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/real_world/embodiment/scand_A_Spot_Union_Union_Wed_Nov_10_53_chunk0000_dist_vld_conf_found_100max_vint_dist_tuned_vip-resnet50-nav.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                Embodiment Image-goal Example 11 (VLD vs. ViNT/VIP).
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/real_world/embodiment/scand_A_Spot_Welch_Union_Thu_Nov_11_71_chunk0001_dist_vld_conf_found_100max_vint_dist_tuned_vip-resnet50-nav.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                Embodiment Image-goal Example 12 (VLD vs. ViNT/VIP).
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/real_world/embodiment/scand_A_Spot_Welch_Union_Thu_Nov_11_71_chunk0004_dist_vld_conf_found_100max_vint_dist_tuned_vip-resnet50-nav.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                Embodiment Image-goal Example 13 (VLD vs. ViNT/VIP).
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/real_world/embodiment/scand_A_Spot_Welch_Union_Thu_Nov_11_71_chunk0005_dist_vld_conf_found_100max_vint_dist_tuned_vip-resnet50-nav.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                Embodiment Image-goal Example 14 (VLD vs. ViNT/VIP).
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/real_world/embodiment/scand_B_Jackal_Library_Sanjac_Sat_Nov_13_88_chunk0003_dist_vld_conf_found_100max_vint_dist_tuned_vip-resnet50-nav.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                Embodiment Image-goal Example 15 (VLD vs. ViNT/VIP).
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/real_world/embodiment/scand_B_Jackal_REC_Footballfield_Sat_Nov_13_93_chunk0000_dist_vld_conf_found_100max_vint_dist_tuned_vip-resnet50-nav.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                Embodiment Image-goal Example 16 (VLD vs. ViNT/VIP).
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/real_world/embodiment/scand_B_Spot_GDC_AHG_Mon_Nov_15_116_chunk0000_dist_vld_conf_found_100max_vint_dist_tuned_vip-resnet50-nav.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                Embodiment Image-goal Example 17 (VLD vs. ViNT/VIP).
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/real_world/embodiment/scand_B_Spot_Library_Jester_Thu_Nov_11_75_chunk0000_dist_vld_conf_found_100max_vint_dist_tuned_vip-resnet50-nav.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                Embodiment Image-goal Example 18 (VLD vs. ViNT/VIP).
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/real_world/embodiment/scand_B_Spot_RLM_RLM_Wed_Nov_10_45_chunk0000_dist_vld_conf_found_100max_vint_dist_tuned_vip-resnet50-nav.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                Embodiment Image-goal Example 19 (VLD vs. ViNT/VIP).
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/real_world/embodiment/scand_B_Spot_SAC_SAC_Wed_Nov_10_49_chunk0001_dist_vld_conf_found_100max_vint_dist_tuned_vip-resnet50-nav.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                Embodiment Image-goal Example 20 (VLD vs. ViNT/VIP).
+              </h2>
+            </div>
+          </div>
+
+          <!-- REAL-WORLD: IN-THE-WILD -->
+          <h3 class="title is-6 has-text-centered" style="margin-top: 2rem; margin-bottom: -2rem; ">Real-world — in-the-wild walking videos</h3>
+          <div id="wild-carousel" class="carousel results-carousel has-flex-centered">
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/real_world/in-the-wild/0e7620e8-f1b5-4093-aff9-d73ab0039e08_chunk0007_dist_vld_conf_found_100max_vint_dist_tuned_vip-resnet50-nav.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                In-the-wild Image-goal Example 1 (VLD vs. ViNT/VIP).
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/real_world/in-the-wild/893764e0-4fb5-435d-a674-076e0c54e590_chunk0014_dist_vld_conf_found_100max_vint_dist_tuned_vip-resnet50-nav.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                In-the-wild Image-goal Example 2 (VLD vs. ViNT/VIP).
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/real_world/in-the-wild/cf4132d6-9431-4d43-b79e-6c02a34378d1_chunk0085_dist_vld_conf_found_100max_vint_dist_tuned_vip-resnet50-nav.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                In-the-wild Image-goal Example 3 (VLD vs. ViNT/VIP).
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/real_world/in-the-wild/Winter Rain in New York ☔️ Walking around TIMES SQUARE, NYC_chunk0237_dist_vld_conf_found_100max_vint_dist_tuned_vip-resnet50-nav.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                In-the-wild Image-goal Example 4 (VLD vs. ViNT/VIP).
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/real_world/in-the-wild/[4k] Morning Walk in NYC ☀️🌸 Cherry Blossoms and Calm Views in Central Park_chunk0087_dist_vld_conf_found_100max_vint_dist_tuned_vip-resnet50-nav.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                In-the-wild Image-goal Example 5 (VLD vs. ViNT/VIP).
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/real_world/in-the-wild/4k New York City Walk in Summer, Manhattan, NYC_chunk0195_dist_vld_conf_found_100max_vint_dist_tuned_vip-resnet50-nav.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                In-the-wild Image-goal Example 6 (VLD vs. ViNT/VIP).
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/real_world/in-the-wild/4K New York： Sunset in Midtown Manhattan, Walking tour_chunk0088_dist_vld_conf_found_100max_vint_dist_tuned_vip-resnet50-nav.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                In-the-wild Image-goal Example 7 (VLD vs. ViNT/VIP).
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/real_world/in-the-wild/Christmas in Manhattan - New York City Walk, NYC Holidays 2024_chunk0405_dist_vld_conf_found_100max_vint_dist_tuned_vip-resnet50-nav.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                In-the-wild Image-goal Example 8 (VLD vs. ViNT/VIP).
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/real_world/in-the-wild/Crowded MANHATTAN 🗽 New York City 4K_chunk0171_dist_vld_conf_found_100max_vint_dist_tuned_vip-resnet50-nav.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                In-the-wild Image-goal Example 9 (VLD vs. ViNT/VIP).
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/real_world/in-the-wild/Crowded MANHATTAN 🗽 New York City 4K_chunk0425_dist_vld_conf_found_100max_vint_dist_tuned_vip-resnet50-nav.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                In-the-wild Image-goal Example 10 (VLD vs. ViNT/VIP).
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/real_world/in-the-wild/NEW YORK Rainy Night ☔️  Rockefeller Center, 5th Avenue_chunk0334_dist_vld_conf_found_100max_vint_dist_tuned_vip-resnet50-nav.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                In-the-wild Image-goal Example 11 (VLD vs. ViNT/VIP).
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/real_world/in-the-wild/SoHo’s Timeless Elegance & Cozy Charm 🏙️ Downtown NEW YORK Walking Tour_chunk0183_dist_vld_conf_found_100max_vint_dist_tuned_vip-resnet50-nav.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                In-the-wild Image-goal Example 12 (VLD vs. ViNT/VIP).
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/real_world/in-the-wild/SoHo’s Timeless Elegance & Cozy Charm 🏙️ Downtown NEW YORK Walking Tour_chunk0203_dist_vld_conf_found_100max_vint_dist_tuned_vip-resnet50-nav.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                In-the-wild Image-goal Example 13 (VLD vs. ViNT/VIP).
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/real_world/in-the-wild/Walking in NEW YORK - Fifth Avenue, 4K video NYC_chunk0246_dist_vld_conf_found_100max_vint_dist_tuned_vip-resnet50-nav.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                In-the-wild Image-goal Example 14 (VLD vs. ViNT/VIP).
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/real_world/in-the-wild/Walking in NEW YORK - Fifth Avenue, 4K video NYC_chunk0309_dist_vld_conf_found_100max_vint_dist_tuned_vip-resnet50-nav.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                In-the-wild Image-goal Example 15 (VLD vs. ViNT/VIP).
+              </h2>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+</details><details class="supplementary-gallery" id="gallery-policy"><summary>Navigation policy rollouts: successes and failures</summary>    <!-- Teaser video (policy rollout) -->
+    <section class="hero teaser">
+      <div class="container is-max-desktop">
+        <div class="hero-body">
+          <div class="columns is-centered">
+            <div class="column has-flex-centered">
+              <video class="video" poster="" id="teaser" controls muted loop height="100%" preload="none">
+                <source src="static/videos/rl_trajectories/success/trajectory_062_success.mp4" type="video/mp4">
+              </video>
+            </div>
+          </div>
+          <h2 class="subtitle has-text-centered">
+            A recorded Gibson navigation episode using VLD distance predictions.
+          </h2>
+        </div>
+      </div>
+    </section>
+
+<!-- RL rollouts videos inside the same section -->
+<section class="hero is-small" id="videos-policy">
+<div class="hero-body">
+    <div class="container">
+        <div class="section-kicker has-text-centered" style="margin-top: 1rem; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.12em; color: var(--text-secondary);">
+            Videos
+        </div>
+        <h3 class="title is-5 has-text-centered">RL policy rollouts: successes and failures</h3>
+        <p style="color: var(--text-secondary);" class="has-text-centered">
+        Example Gibson episodes executed by the policy when driven by VLD distances. Successful rollouts show
+        efficient progress and goal alignment, while failure cases highlight common failure modes such as
+        near-goal misses, wrong-goal attraction, and timeouts.
+        </p>
+
+        <h4 class="title is-6 has-text-centered" style="margin-top: 2rem; margin-bottom: -2rem; ">Successful VLD-driven trajectories</h4>
+        <div id="success-carousel" class="carousel results-carousel has-flex-centered">
+        <!-- success videos -->
+        <div class="item">
+            <video controls muted loop preload="none">
+            <source src="static/videos/rl_trajectories/success/trajectory_034_success.mp4" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+            Success Example 1.
+            </h2>
+        </div>
+        <div class="item">
+            <video controls muted loop preload="none">
+            <source src="static/videos/rl_trajectories/success/trajectory_040_success.mp4" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+            Success Example 2.
+            </h2>
+        </div>
+        <div class="item">
+            <video controls muted loop preload="none">
+            <source src="static/videos/rl_trajectories/success/trajectory_043_success.mp4" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+            Success Example 3.
+            </h2>
+        </div>
+        <div class="item">
+            <video controls muted loop preload="none">
+            <source src="static/videos/rl_trajectories/success/trajectory_048_success.mp4" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+            Success Example 4.
+            </h2>
+        </div>
+        <div class="item">
+            <video controls muted loop preload="none">
+            <source src="static/videos/rl_trajectories/success/trajectory_062_success.mp4" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+            Success Example 5.
+            </h2>
+        </div>
+        <div class="item">
+            <video controls muted loop preload="none">
+            <source src="static/videos/rl_trajectories/success/trajectory_081_success.mp4" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+            Success Example 6.
+            </h2>
+        </div>
+        <div class="item">
+            <video controls muted loop preload="none">
+            <source src="static/videos/rl_trajectories/success/trajectory_094_success.mp4" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+            Success Example 7.
+            </h2>
+        </div>
+        <div class="item">
+            <video controls muted loop preload="none">
+            <source src="static/videos/rl_trajectories/success/trajectory_120_success.mp4" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+            Success Example 8.
+            </h2>
+        </div>
+        <div class="item">
+            <video controls muted loop preload="none">
+            <source src="static/videos/rl_trajectories/success/trajectory_172_success.mp4" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+            Success Example 9.
+            </h2>
+        </div>
+        <div class="item">
+            <video controls muted loop preload="none">
+            <source src="static/videos/rl_trajectories/success/trajectory_173_success.mp4" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+            Success Example 10.
+            </h2>
+        </div>
+        <div class="item">
+            <video controls muted loop preload="none">
+            <source src="static/videos/rl_trajectories/success/trajectory_179_success.mp4" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+            Success Example 11.
+            </h2>
+        </div>
+        <div class="item">
+            <video controls muted loop preload="none">
+            <source src="static/videos/rl_trajectories/success/trajectory_195_success.mp4" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+            Success Example 12.
+            </h2>
+        </div>
+        <div class="item">
+            <video controls muted loop preload="none">
+            <source src="static/videos/rl_trajectories/success/trajectory_199_success.mp4" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+            Success Example 13.
+            </h2>
+        </div>
+        <div class="item">
+            <video controls muted loop preload="none">
+            <source src="static/videos/rl_trajectories/success/trajectory_208_success.mp4" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+            Success Example 14.
+            </h2>
+        </div>
+        <div class="item">
+            <video controls muted loop preload="none">
+            <source src="static/videos/rl_trajectories/success/trajectory_215_success.mp4" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+            Success Example 15.
+            </h2>
+        </div>
+        <div class="item">
+            <video controls muted loop preload="none">
+            <source src="static/videos/rl_trajectories/success/trajectory_220_success.mp4" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+            Success Example 16.
+            </h2>
+        </div>
+        <div class="item">
+            <video controls muted loop preload="none">
+            <source src="static/videos/rl_trajectories/success/trajectory_236_success.mp4" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+            Success Example 17.
+            </h2>
+        </div>
+        <div class="item">
+            <video controls muted loop preload="none">
+            <source src="static/videos/rl_trajectories/success/trajectory_243_success.mp4" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+            Success Example 18.
+            </h2>
+        </div>
+        <div class="item">
+            <video controls muted loop preload="none">
+            <source src="static/videos/rl_trajectories/success/trajectory_253_success.mp4" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+            Success Example 19.
+            </h2>
+        </div>
+        <div class="item">
+            <video controls muted loop preload="none">
+            <source src="static/videos/rl_trajectories/success/trajectory_262_success.mp4" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+            Success Example 20.
+            </h2>
+        </div>
+        <div class="item">
+            <video controls muted loop preload="none">
+            <source src="static/videos/rl_trajectories/success/trajectory_324_success.mp4" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+            Success Example 21.
+            </h2>
+        </div>
+        <div class="item">
+            <video controls muted loop preload="none">
+            <source src="static/videos/rl_trajectories/success/trajectory_381_success.mp4" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+            Success Example 22.
+            </h2>
+        </div>
+        <div class="item">
+            <video controls muted loop preload="none">
+            <source src="static/videos/rl_trajectories/success/trajectory_396_success.mp4" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+            Success Example 23.
+            </h2>
+        </div>
+        <div class="item">
+            <video controls muted loop preload="none">
+            <source src="static/videos/rl_trajectories/success/trajectory_409_success.mp4" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+            Success Example 24.
+            </h2>
+        </div>
+        <div class="item">
+            <video controls muted loop preload="none">
+            <source src="static/videos/rl_trajectories/success/trajectory_579_success.mp4" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+            Success Example 25.
+            </h2>
+        </div>
+        <div class="item">
+            <video controls muted loop preload="none">
+            <source src="static/videos/rl_trajectories/success/trajectory_687_success.mp4" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+            Success Example 26.
+            </h2>
+        </div>
+        <div class="item">
+            <video controls muted loop preload="none">
+            <source src="static/videos/rl_trajectories/success/trajectory_733_success.mp4" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+            Success Example 27.
+            </h2>
+        </div>
+        <div class="item">
+            <video controls muted loop preload="none">
+            <source src="static/videos/rl_trajectories/success/trajectory_960_success.mp4" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+            Success Example 28.
+            </h2>
+        </div>
+        </div>
+
+        <h4 class="title is-6 has-text-centered" style="margin-top: 2rem; margin-bottom: -2rem; ">Failure modes</h4>
+        <div id="failure-carousel" class="carousel results-carousel has-flex-centered">
+        <!-- failure videos -->
+        <div class="item">
+            <video controls muted loop preload="none">
+            <source src="static/videos/rl_trajectories/failure/trajectory_032_near_goal_failure.mp4" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+            Failure Example 1 - Near-match failure: most of the goal view is captured, but the agent stops too close to the counter.
+            </h2>
+        </div>
+        <div class="item">
+            <video controls muted loop preload="none">
+            <source src="static/videos/rl_trajectories/failure/trajectory_038_time_out_failure.mp4" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+            Failure Example 2 - Timeout failure: Agent spends too much time exploring the same areas (adding some memory of visited places should help).
+            </h2>
+        </div>
+        <div class="item">
+            <video controls muted loop preload="none">
+            <source src="static/videos/rl_trajectories/failure/trajectory_046_near_goal_failure.mp4" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+            Failure Example 3 - Near match failure: Agent stops too soon when it detects the couch from the goal view.
+            </h2>
+        </div>
+        <div class="item">
+            <video controls muted loop preload="none">
+            <source src="static/videos/rl_trajectories/failure/trajectory_075_near_goal_failure.mp4" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+            Failure Example 4 - Near match failure: Close but fails to satisfy success condition.
+            </h2>
+        </div>
+        <div class="item">
+            <video controls muted loop preload="none">
+            <source src="static/videos/rl_trajectories/failure/trajectory_086_near_goal_failure.mp4" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+            Failure Example 5 - Near match failure: Agent stops too soon when it detects some objects from the goal view.
+            </h2>
+        </div>
+        <div class="item">
+            <video controls muted loop preload="none">
+            <source src="static/videos/rl_trajectories/failure/trajectory_105_time_out_failure.mp4" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+            Failure Example 6 - Timeout failure: Agent gets stuck in a local pattern (adding memory of visited places should help).
+            </h2>
+        </div>
+        <div class="item">
+            <video controls muted loop preload="none">
+            <source src="static/videos/rl_trajectories/failure/trajectory_109_wrong_goal_failure.mp4" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+            Failure Example 7 - Goal image ambiguously defined: Agent is attracted to a visually similar area (wall).
+            </h2>
+        </div>
+        <div class="item">
+            <video controls muted loop preload="none">
+            <source src="static/videos/rl_trajectories/failure/trajectory_175_time_out_failure.mp4" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+            Failure Example 8 — Timeout failure: Agent gets stuck in a local pattern (adding memory of visited places should help).
+            </h2>
+        </div>
+        <div class="item">
+            <video controls muted loop preload="none">
+            <source src="static/videos/rl_trajectories/failure/trajectory_191_near_goal_failure.mp4" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+            Failure Example 9 - Near match failure: Agent stops at the first sight of furniture from goal image but too far away from the goal.
+            </h2>
+        </div>
+        <div class="item">
+            <video controls muted loop preload="none">
+            <source src="static/videos/rl_trajectories/failure/trajectory_214_wrong_goal_failure.mp4" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+            Failure Example 10 - Goal image ambiguously defined: Agent is attracted to a visually similar area (wall).
+            </h2>
+        </div>
+        <div class="item">
+            <video controls muted loop preload="none">
+            <source src="static/videos/rl_trajectories/failure/trajectory_238_near_goal_failure.mp4" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+            Failure Example 11 - Near-match failure: the agent enters the room from the goal image through a different entry point and fails to get close enough to the goal point.
+            </h2>
+        </div>
+        <div class="item">
+            <video controls muted loop preload="none">
+            <source src="static/videos/rl_trajectories/failure/trajectory_245_time_out_failure.mp4" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+            Failure Example 12 - Timeout failure: the agent fails to fully explore the region around the goal.
+            </h2>
+        </div>
+        <div class="item">
+            <video controls muted loop preload="none">
+            <source src="static/videos/rl_trajectories/failure/trajectory_251_time_out_failure.mp4" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+            Failure Example 13 - Goal image ambiguously defined: Agent is attracted to a visually similar area (wall).
+            </h2>
+        </div>
+        <div class="item">
+            <video controls muted loop preload="none">
+            <source src="static/videos/rl_trajectories/failure/trajectory_269_near_goal_failure.mp4" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+            Failure Example 14 - Near match failure: Agent sees the bed from the goal image but stops too far away.
+            </h2>
+        </div>
+        <div class="item">
+            <video controls muted loop preload="none">
+            <source src="static/videos/rl_trajectories/failure/trajectory_279_wrong_goal_failure.mp4" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+            Failure Example 15 - Goal image ambiguously defined: goal is an all black image.
+            </h2>
+        </div>
+        <div class="item">
+            <video controls muted loop preload="none">
+            <source src="static/videos/rl_trajectories/failure/trajectory_401_time_out_failure.mp4" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+            Failure Example 16 - Timeout failure: VLD steers the agent away from the correct direction, and then it gets stuck.
+            </h2>
+        </div>
+        <div class="item">
+            <video controls muted loop preload="none">
+            <source src="static/videos/rl_trajectories/failure/trajectory_546_time_out_failure.mp4" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+            Failure Example 17 - Timeout failure: Agent gets stuck in a local pattern (adding memory of visited places should help).
+            </h2>
+        </div>
+        <div class="item">
+            <video controls muted loop preload="none">
+            <source src="static/videos/rl_trajectories/failure/trajectory_645_time_out_failure.mp4" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+            Failure Example 18 - Timeout failure: VLD steers the agent away from the correct direction, and then it gets stuck.
+            </h2>
+        </div>
+        <div class="item">
+            <video controls muted loop preload="none">
+            <source src="static/videos/rl_trajectories/failure/trajectory_748_near_goal_failure.mp4" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+            Failure Example 19 — Near-goal failure: Agent detects some objects from the goal view but stops too far away.
+            </h2>
+        </div>
+        <div class="item">
+            <video controls muted loop preload="none">
+            <source src="static/videos/rl_trajectories/failure/trajectory_861_near_goal_failure.mp4" type="video/mp4">
+            </video>
+            <h2 class="subtitle has-text-centered">
+            Failure Example 20 — Near-goal failure: Agent sees some objects from the goal view but from a different angle and stops too far away.
+            </h2>
+        </div>
+        </div>
+    </div>
+</div>
+</section>
+
+</details><details class="supplementary-gallery" id="gallery-robot"><summary>Selected physical-robot recordings</summary>    <section class="hero is-small" id="videos-real-world">
+      <div class="hero-body">
+        <div class="container">
+          <div class="section-kicker has-text-centered" style="margin-top: 1rem; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.12em; color: var(--text-secondary);">
+            Videos
+          </div>
+          <h3 class="title is-5 has-text-centered">Selected real-world episodes</h3><p class="has-text-centered gallery-context">These recordings show selected runs. The results above use five trials per goal and method, 25 trials per method.</p>
+
+          <h3 class="title is-6 has-text-centered" style="margin-top: 2rem; margin-bottom: -2rem;">VLD + GeoNoise</h3>
+
+          <h4 class="title is-6 has-text-centered" style="margin-top: 2rem; margin-bottom: -2rem;">Goal 1</h4>
+          <div id="real-vld-goal-1-carousel" class="carousel results-carousel has-flex-centered">
+            <div class="item"><video controls muted loop preload="none"><source src="static/videos/real-world-episodes/vld/vld_0/goal_0_episode/episode_debug.mp4" type="video/mp4"></video><h2 class="subtitle has-text-centered">VLD Goal 1, run 1 (Success).</h2></div>
+            <div class="item"><video controls muted loop preload="none"><source src="static/videos/real-world-episodes/vld/vld_1/goal_0_episode/episode_debug.mp4" type="video/mp4"></video><h2 class="subtitle has-text-centered">VLD Goal 1, run 2 (Success).</h2></div>
+            <div class="item"><video controls muted loop preload="none"><source src="static/videos/real-world-episodes/vld/vld_2/goal_0_episode/episode_debug.mp4" type="video/mp4"></video><h2 class="subtitle has-text-centered">VLD Goal 1, run 3 (Success).</h2></div>
+          </div>
+
+          <h4 class="title is-6 has-text-centered" style="margin-top: 2rem; margin-bottom: -2rem;">Goal 2</h4>
+          <div id="real-vld-goal-2-carousel" class="carousel results-carousel has-flex-centered">
+            <div class="item"><video controls muted loop preload="none"><source src="static/videos/real-world-episodes/vld/vld_0/goal_1_episode/episode_debug.mp4" type="video/mp4"></video><h2 class="subtitle has-text-centered">VLD Goal 2, run 1 (Success).</h2></div>
+            <div class="item"><video controls muted loop preload="none"><source src="static/videos/real-world-episodes/vld/vld_1/goal_1_episode/episode_debug.mp4" type="video/mp4"></video><h2 class="subtitle has-text-centered">VLD Goal 2, run 2 (Success).</h2></div>
+            <div class="item"><video controls muted loop preload="none"><source src="static/videos/real-world-episodes/vld/vld_2/goal_1_episode/episode_debug.mp4" type="video/mp4"></video><h2 class="subtitle has-text-centered">VLD Goal 2, run 3 (Success).</h2></div>
+          </div>
+
+          <h4 class="title is-6 has-text-centered" style="margin-top: 2rem; margin-bottom: -2rem;">Goal 3</h4>
+          <div id="real-vld-goal-3-carousel" class="carousel results-carousel has-flex-centered">
+            <div class="item"><video controls muted loop preload="none"><source src="static/videos/real-world-episodes/vld/vld_0/goal_2_episode/episode_debug.mp4" type="video/mp4"></video><h2 class="subtitle has-text-centered">VLD Goal 3, run 1 (Success).</h2></div>
+            <div class="item"><video controls muted loop preload="none"><source src="static/videos/real-world-episodes/vld/vld_1/goal_2_episode/episode_debug.mp4" type="video/mp4"></video><h2 class="subtitle has-text-centered">VLD Goal 3, run 2 (Success).</h2></div>
+            <div class="item"><video controls muted loop preload="none"><source src="static/videos/real-world-episodes/vld/vld_2/goal_2_episode/episode_debug.mp4" type="video/mp4"></video><h2 class="subtitle has-text-centered">VLD Goal 3, run 3 (Success).</h2></div>
+          </div>
+
+          <h4 class="title is-6 has-text-centered" style="margin-top: 2rem; margin-bottom: -2rem;">Goal 4</h4>
+          <div id="real-vld-goal-4-carousel" class="carousel results-carousel has-flex-centered">
+            <div class="item"><video controls muted loop preload="none"><source src="static/videos/real-world-episodes/vld/vld_0/goal_3_episode/episode_debug.mp4" type="video/mp4"></video><h2 class="subtitle has-text-centered">VLD Goal 4, run 1 (Success).</h2></div>
+            <div class="item"><video controls muted loop preload="none"><source src="static/videos/real-world-episodes/vld/vld_1/goal_3_episode/episode_debug.mp4" type="video/mp4"></video><h2 class="subtitle has-text-centered">VLD Goal 4, run 2 (Success).</h2></div>
+            <div class="item"><video controls muted loop preload="none"><source src="static/videos/real-world-episodes/vld/vld_2/goal_3_episode/episode_debug.mp4" type="video/mp4"></video><h2 class="subtitle has-text-centered">VLD Goal 4, run 3 (Timeout failure).</h2></div>
+          </div>
+
+          <h4 class="title is-6 has-text-centered" style="margin-top: 2rem; margin-bottom: -2rem;">Goal 5</h4>
+          <div id="real-vld-goal-5-carousel" class="carousel results-carousel has-flex-centered">
+            <div class="item"><video controls muted loop preload="none"><source src="static/videos/real-world-episodes/vld/vld_0/goal_4_episode/episode_debug.mp4" type="video/mp4"></video><h2 class="subtitle has-text-centered">VLD Goal 5, run 1 (Success).</h2></div>
+            <div class="item"><video controls muted loop preload="none"><source src="static/videos/real-world-episodes/vld/vld_1/goal_4_episode/episode_debug.mp4" type="video/mp4"></video><h2 class="subtitle has-text-centered">VLD Goal 5, run 2 (Success).</h2></div>
+            <div class="item"><video controls muted loop preload="none"><source src="static/videos/real-world-episodes/vld/vld_2/goal_4_episode/episode_debug.mp4" type="video/mp4"></video><h2 class="subtitle has-text-centered">VLD Goal 5, run 3 (Success).</h2></div>
+          </div>
+
+          <h3 class="title is-6 has-text-centered" style="margin-top: 3rem; margin-bottom: -2rem;">FGPrompt-EF</h3>
+
+          <h4 class="title is-6 has-text-centered" style="margin-top: 2rem; margin-bottom: -2rem;">Goal 1</h4>
+          <div id="real-fg-goal-1-carousel" class="carousel results-carousel has-flex-centered">
+            <div class="item"><video controls muted loop preload="none"><source src="static/videos/real-world-episodes/fg/fg_0/goal_0_episode/episode_debug.mp4" type="video/mp4"></video><h2 class="subtitle has-text-centered">FGPrompt-EF Goal 1, run 1 (Timeout failure).</h2></div>
+            <div class="item"><video controls muted loop preload="none"><source src="static/videos/real-world-episodes/fg/fg_1/goal_0_episode/episode_debug.mp4" type="video/mp4"></video><h2 class="subtitle has-text-centered">FGPrompt-EF Goal 1, run 2 (Wrong goal reached).</h2></div>
+            <div class="item"><video controls muted loop preload="none"><source src="static/videos/real-world-episodes/fg/fg_2/goal_0_episode/episode_debug.mp4" type="video/mp4"></video><h2 class="subtitle has-text-centered">FGPrompt-EF Goal 1, run 3 (Wrong goal reached).</h2></div>
+          </div>
+
+          <h4 class="title is-6 has-text-centered" style="margin-top: 2rem; margin-bottom: -2rem;">Goal 2</h4>
+          <div id="real-fg-goal-2-carousel" class="carousel results-carousel has-flex-centered">
+            <div class="item"><video controls muted loop preload="none"><source src="static/videos/real-world-episodes/fg/fg_0/goal_1_episode/episode_debug.mp4" type="video/mp4"></video><h2 class="subtitle has-text-centered">FGPrompt-EF Goal 2, available recorded run (Wrong goal reached).</h2></div>
+            <div class="item"><video controls muted loop preload="none"><source src="static/videos/real-world-episodes/fg/fg_1/goal_1_episode/episode_debug.mp4" type="video/mp4"></video><h2 class="subtitle has-text-centered">FGPrompt-EF Goal 2, available recorded run (Timeout failure).</h2></div>
+            <div class="item"><video controls muted loop preload="none"><source src="static/videos/real-world-episodes/fg/fg_2/goal_1_episode/episode_debug.mp4" type="video/mp4"></video><h2 class="subtitle has-text-centered">FGPrompt-EF Goal 2, available recorded run (Success).</h2></div>
+          </div>
+
+          <h4 class="title is-6 has-text-centered" style="margin-top: 2rem; margin-bottom: -2rem;">Goal 3</h4>
+          <div id="real-fg-goal-3-carousel" class="carousel results-carousel has-flex-centered">
+            <div class="item"><video controls muted loop preload="none"><source src="static/videos/real-world-episodes/fg/fg_0/goal_2_episode/episode_debug.mp4" type="video/mp4"></video><h2 class="subtitle has-text-centered">FGPrompt-EF Goal 3, run 1 (Success).</h2></div>
+            <div class="item"><video controls muted loop preload="none"><source src="static/videos/real-world-episodes/fg/fg_1/goal_2_episode/episode_debug.mp4" type="video/mp4"></video><h2 class="subtitle has-text-centered">FGPrompt-EF Goal 3, run 2 (Success).</h2></div>
+            <div class="item"><video controls muted loop preload="none"><source src="static/videos/real-world-episodes/fg/fg_2/goal_2_episode/episode_debug.mp4" type="video/mp4"></video><h2 class="subtitle has-text-centered">FGPrompt-EF Goal 3, run 3 (Timeout failure).</h2></div>
+          </div>
+
+          <h4 class="title is-6 has-text-centered" style="margin-top: 2rem; margin-bottom: -2rem;">Goal 4</h4>
+          <div id="real-fg-goal-4-carousel" class="carousel results-carousel has-flex-centered">
+            <div class="item"><video controls muted loop preload="none"><source src="static/videos/real-world-episodes/fg/fg_0/goal_3_episode/episode_debug.mp4" type="video/mp4"></video><h2 class="subtitle has-text-centered">FGPrompt-EF Goal 4, run 1 (Success).</h2></div>
+            <div class="item"><video controls muted loop preload="none"><source src="static/videos/real-world-episodes/fg/fg_1/goal_3_episode/episode_debug.mp4" type="video/mp4"></video><h2 class="subtitle has-text-centered">FGPrompt-EF Goal 4, run 2 (Success).</h2></div>
+            <div class="item"><video controls muted loop preload="none"><source src="static/videos/real-world-episodes/fg/fg_2/goal_3_episode/episode_debug.mp4" type="video/mp4"></video><h2 class="subtitle has-text-centered">FGPrompt-EF Goal 4, run 3 (Success).</h2></div>
+          </div>
+
+          <h4 class="title is-6 has-text-centered" style="margin-top: 2rem; margin-bottom: -2rem;">Goal 5</h4>
+          <div id="real-fg-goal-5-carousel" class="carousel results-carousel has-flex-centered">
+            <div class="item"><video controls muted loop preload="none"><source src="static/videos/real-world-episodes/fg/fg_0/goal_4_episode/episode_debug.mp4" type="video/mp4"></video><h2 class="subtitle has-text-centered">FGPrompt-EF Goal 5, run 1 (Success).</h2></div>
+            <div class="item"><video controls muted loop preload="none"><source src="static/videos/real-world-episodes/fg/fg_1/goal_4_episode/episode_debug.mp4" type="video/mp4"></video><h2 class="subtitle has-text-centered">FGPrompt-EF Goal 5, run 2 (Success).</h2></div>
+            <div class="item"><video controls muted loop preload="none"><source src="static/videos/real-world-episodes/fg/fg_2/goal_4_episode/episode_debug.mp4" type="video/mp4"></video><h2 class="subtitle has-text-centered">FGPrompt-EF Goal 5, run 3 (Success).</h2></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+</details><details class="supplementary-gallery" id="gallery-language"><summary>Earlier exploratory text and multimodal demos</summary><div class="hero is-small"><div class="hero-body"><p class="gallery-context">These earlier exploratory recordings are outside the camera-ready image-goal evaluation and are not included in the tables above.</p>          <!-- HABITAT: TEXT / MULTIMODAL -->
+          <h3 class="title is-6 has-text-centered" style="margin-top: 2rem; margin-bottom: -2rem; ">Habitat — text and multimodal goals</h3>
+          <div id="habitat-text-carousel" class="carousel results-carousel has-flex-centered">
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/text_goal/0017_dist_vld_conf_found_100max.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                Text-goal Example 1.
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/text_goal/0117_dist_vld_conf_found_100max.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                Text-goal Example 2.
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/text_goal/0145_dist_vld_conf_found_100max.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                Text-goal Example 3.
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/text_goal/0523_dist_vld_conf_found_100max.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                Multimodal Example 4.
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/text_goal/1529_dist_vld_conf_found_100max.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                Text-goal Example 5.
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/text_goal/1794_dist_vld_conf_found_100max.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                Text-goal Example 6.
+              </h2>
+            </div>
+            <div class="item">
+              <video controls muted loop preload="none">
+                <source src="static/videos/distance_predictions/text_goal/2278_dist_vld_conf_found_100max.mp4" type="video/mp4">
+              </video>
+              <h2 class="subtitle has-text-centered">
+                Text-goal Example 7.
+              </h2>
+            </div>
+          </div>
+
+</div></div></details></div></section><section class="section hero is-light" id="BibTeX"><div class="container is-max-desktop content"><h2 class="title is-3">Citation</h2><div class="bibtex-header"><h3 class="title is-5">BibTeX</h3><button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard"><i class="fas fa-copy"></i><span class="copy-text">Copy</span></button></div>
+<pre id="bibtex-code"><code>@misc{milikic2026vld,
+  title={{VLD}: Visual Learned Distance as an Interface for Reinforcement Learning Navigation},
+  author={Milikic, Lazar and Patel, Manthan and Frey, Jonas},
+  year={2026},
+  howpublished={SISREN Workshop at CoRL 2026},
+  note={Non-archival workshop paper},
+  url={https://openreview.net/forum?id=rgHBhalQo6}
+}</code></pre></div></section></main>  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content">
+            <p>
+              This page was built using the
+              <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a>
+              which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+              You are free to borrow the source code of this website; we just ask that you link back to this page in the footer.
+              <br>
+              This website is licensed under a
+              <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">
+                Creative Commons Attribution-ShareAlike 4.0 International License
+              </a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body></html>
