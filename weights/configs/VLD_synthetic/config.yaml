@@ -1,0 +1,46 @@
+save_snapshot: false
+load_snap: ''
+num_workers: 16
+batch_size: 32
+train_steps: 300001
+eval_freq: 100
+always_save: false
+seed: 1
+device: cuda
+experiment: dist_vld_conf_100max
+wandbuser: null
+wandbproject: null
+dataset: hm3
+root: data
+datapath: ${root}/dist_data/train_episodes/habitat
+valpath: ${root}/dist_data/val_episodes/habitat
+datatype: .mp4&.txt
+doaug: rctraj
+n_prev: 0
+max_dist: 100
+negative_mining: 0
+is_quasimetric: false
+confidence_params:
+- 5
+- 50
+next_max_dist: 5
+normalize_img: true
+agent:
+  _target_: models.vld_conf.VLDConfidence
+  device: ${device}
+  clip_version: openai/clip-vit-base-patch32
+  lr: 5.0e-05
+  decoder_layers: 4
+  freeze_encoder: true
+  freeze_clip: true
+  freeze_decoder: false
+  use_relu: true
+  text_tokens_len: 32
+  use_positional: true
+  use_modality: true
+  scheduler_config:
+    scheduler: cosine
+    epochs: ${eval:"int((${train_steps} - 1) / ${eval_freq})"}
+    eta_min: 1.0e-06
+    warmup: true
+    warmup_epochs: 10

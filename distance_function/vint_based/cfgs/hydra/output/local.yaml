@@ -1,0 +1,10 @@
+# @package _global_
+hydra:
+  job:
+    chdir: true
+  run:
+    dir: ./.savedmodels/${hydra.job.name}/${now:%Y-%m-%d}_${now:%H-%M-%S}
+    subdir: ${hydra.job.num}_${hydra.job.override_dirname}
+  sweep:
+    dir: ./.savedmodels/${hydra.job.name}/${now:%Y-%m-%d}_${now:%H-%M-%S}
+    subdir: ${hydra.job.num}_${hydra.job.override_dirname}

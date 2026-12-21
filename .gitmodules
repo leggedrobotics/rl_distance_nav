@@ -1,0 +1,11 @@
+[submodule "habitat-lab"]
+	path = habitat-lab
+	url = https://github.com/Lemmy00/habitat-lab.git
+	branch = vld-release
+[submodule "vip"]
+	path = vip
+	url = https://github.com/Lemmy00/vip.git
+	branch = vld-release
+[submodule "torch-quasimetric"]
+	path = torch-quasimetric
+	url = https://github.com/quasimetric-learning/torch-quasimetric

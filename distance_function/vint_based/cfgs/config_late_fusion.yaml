@@ -1,0 +1,51 @@
+defaults:
+  - _self_
+  - override hydra/output:  local
+
+# snapshot
+save_snapshot: false
+load_snap: ""
+
+# replay buffer
+num_workers: 16
+batch_size: 32 
+train_steps: 300001
+eval_freq: 100
+always_save: False
+
+# misc
+seed: 1
+device: cuda
+
+# experiment
+experiment: latefusion_20max
+wandbuser: 
+wandbproject: 
+
+# data
+dataset: "hm3"
+datapath: path/to/train_episodes
+valpath: path/to/val_episodes
+datatype: ".mp4" # [.mp4, .png, .jpg]
+doaug: "rctraj"
+n_prev: 4
+max_dist: 20
+negative_mining: 0
+is_quasimetric: False
+confidence_params: null
+next_max_dist: 5
+normalize_img: True
+
+agent:
+  _target_: models.late_fusion_decoder.LateFusionDistanceModel
+  device: ${device}
+  lr: 5e-5
+  decoder_layers: 4
+  freeze_encoder: True
+  context_size: ${n_prev}
+  scheduler_config:
+    scheduler: "cosine"
+    epochs: ${eval:"int((${train_steps} - 1) / ${eval_freq})"}
+    eta_min: 1e-6
+    warmup: True
+    warmup_epochs: 5

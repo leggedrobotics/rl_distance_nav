@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the VLD paper."
+type: software
+title: "VLD: Visual Learned Distance as an Interface for Reinforcement Learning Navigation"
+authors:
+  - family-names: Milikic
+    given-names: Lazar
+  - family-names: Patel
+    given-names: Manthan
+  - family-names: Frey
+    given-names: Jonas
+identifiers:
+  - type: other
+    value: "arXiv:2512.07976"
+    description: "Paper on arXiv"
+repository-code: "https://github.com/leggedrobotics/rl_distance_nav"
+url: "https://leggedrobotics.github.io/rl_distance_nav/"

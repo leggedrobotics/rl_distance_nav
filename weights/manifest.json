@@ -1,0 +1,121 @@
+{
+  "release": "v1.0.0",
+  "base_url": "https://github.com/leggedrobotics/rl_distance_nav/releases/download/v1.0.0",
+  "assets": [
+    {
+      "id": "VLD_all",
+      "file": "VLD_all.pt",
+      "kind": "distance_model",
+      "group": "vld",
+      "size": 386491223,
+      "sha256": "1024283d07c103d9969e05859e8503f2be976995e9b0c5fbac18c1b100f573e7",
+      "install": "~/.dist_models/VLD_all/model.pt",
+      "license": "MIT; includes DINOv2 (Apache-2.0) and CLIP (MIT) weights",
+      "description": "VLD trained on all data (Table 1, VLD all). VLDConfidence: DINOv2-S image encoder, CLIP ViT-B/32 text encoder, distance and confidence heads, max distance 100. Inference weights (optimizer state removed).",
+      "config": "weights/configs/VLD_all/config.yaml"
+    },
+    {
+      "id": "VLD_synthetic",
+      "file": "VLD_synthetic.pt",
+      "kind": "distance_model",
+      "group": "vld",
+      "size": 727680218,
+      "sha256": "4423a1836b3e63169f9e9f269115be383248603e6e900bf46c71d035330653ea",
+      "install": "~/.dist_models/VLD_synthetic/model.pt",
+      "license": "MIT; includes DINOv2 (Apache-2.0) and CLIP (MIT) weights",
+      "description": "VLD trained on synthetic HM3D trajectories only (Table 1, VLD synthetic). VLDConfidence with a DINOv2-B image encoder and CLIP ViT-B/32 text encoder.",
+      "config": "weights/configs/VLD_synthetic/config.yaml"
+    },
+    {
+      "id": "dist_decoder_conf_100max",
+      "file": "dist_decoder_conf_100max.pt",
+      "kind": "distance_model",
+      "group": "vld",
+      "size": 472473662,
+      "sha256": "285242fad4de9a6faca56a4e7a93842399db19eba7d654266117af9ccd8b0804",
+      "install": "~/.dist_models/dist_decoder_conf_100max/model.pt",
+      "license": "MIT; includes DINOv2 weights (Apache-2.0)",
+      "description": "Image-goal distance and confidence predictor (DistanceConfidenceModel, DINOv2-B, max distance 100, HM3D trajectories). It is the predictor inside the released VLD navigation policies and the teacher of the GeoNoise model.",
+      "config": "weights/configs/dist_decoder_conf_100max/config.yaml"
+    },
+    {
+      "id": "vint_dist_tuned",
+      "file": "vint_dist_tuned.pt",
+      "kind": "distance_model",
+      "group": "baselines",
+      "size": 119256886,
+      "sha256": "6ef768751d466f339da8b71eed070985b45eee3e22ff1f8c0925d4c039ab49d9",
+      "install": "~/.dist_models/vint_dist_tuned/model.pt",
+      "license": "MIT",
+      "description": "ViNT-Tuned baseline (Tables 1 and 2): ViNT architecture trained on our HM3D trajectories, max distance 50.",
+      "config": "weights/configs/vint_dist_tuned/config.yaml"
+    },
+    {
+      "id": "vip-resnet50-nav",
+      "file": "vip-resnet50-nav.pt",
+      "kind": "vip_model",
+      "group": "baselines",
+      "size": 102751950,
+      "sha256": "56c152baa5390dd389e09b3c5c1c0b063156ea7a3ba39546322fb8386fcb11f2",
+      "install": "~/.vip/vip-resnet50-nav/model.pt",
+      "license": "CC-BY-NC-4.0",
+      "description": "VIP-Nav baseline (Tables 1 and 2): VIP ResNet-50 trained on our HM3D trajectories (80k-step snapshot).",
+      "config": "weights/configs/vip-resnet50-nav/config.yaml"
+    },
+    {
+      "id": "vld_geonoise_policy",
+      "file": "vld_geonoise_policy.pth",
+      "kind": "policy",
+      "group": "policies",
+      "size": 509351707,
+      "sha256": "421ffa317420ea861d9e966a8a5c83a23da740814ebd308b28a77b8da03e3ba9",
+      "install": "models/policies/vld_geonoise_policy.pth",
+      "license": "MIT; includes DINOv2 weights (Apache-2.0)",
+      "description": "Navigation policy: GeoNoise-trained controller with the dist_decoder_conf_100max predictor attached (Table 2, GeoNoise to VLD). This is the policy run on the TurtleBot (Table 3)."
+    },
+    {
+      "id": "vld_geonoise_conf_policy",
+      "file": "vld_geonoise_conf_policy.pth",
+      "kind": "policy",
+      "group": "policies",
+      "size": 509355348,
+      "sha256": "edc5b83a35e6dc977258daf9e7f3880b2a8f429bc54bec5380b45f3097d43850",
+      "install": "models/policies/vld_geonoise_conf_policy.pth",
+      "license": "MIT; includes DINOv2 weights (Apache-2.0)",
+      "description": "Navigation policy that also uses the predicted confidence: GeoNoise+conf controller with dist_decoder_conf_100max attached (Table 2, GeoNoise + conf. to VLD)."
+    },
+    {
+      "id": "vint_geonoise_policy",
+      "file": "vint_geonoise_policy.pth",
+      "kind": "policy",
+      "group": "policies",
+      "size": 156176187,
+      "sha256": "503b3198de29daf6b6e7dc262652d40bec1955fc8378ab38c4dd0ccb340733b0",
+      "install": "models/policies/vint_geonoise_policy.pth",
+      "license": "MIT",
+      "description": "Navigation policy: GeoNoise-trained controller with the ViNT-Tuned predictor attached (Table 2, GeoNoise to ViNT-Tuned)."
+    },
+    {
+      "id": "vip_geonoise_policy",
+      "file": "vip_geonoise_policy.pth",
+      "kind": "policy",
+      "group": "policies",
+      "size": 139605803,
+      "sha256": "a1f683d5fd90dafb46ed714b19e031efc3cb668c06dfc9dff301ed3a37b4bb09",
+      "install": "models/policies/vip_geonoise_policy.pth",
+      "license": "CC-BY-NC-4.0",
+      "description": "Navigation policy: GeoNoise-trained controller with the VIP-Nav predictor attached (Table 2, GeoNoise to VIP-Nav)."
+    },
+    {
+      "id": "geonoise_controller",
+      "file": "geonoise_controller.pth",
+      "kind": "policy",
+      "group": "policies",
+      "size": 36839509,
+      "sha256": "cdb71145fad65e512269cdb716f11e52fa952972a02b4c19d95c01e4c3d34032",
+      "install": "models/policies/geonoise_controller.pth",
+      "license": "MIT",
+      "description": "GeoNoise-trained controller without a distance predictor, to attach another predictor (habitat_baselines.rl.ddppo.encoder_backbone). Identical to the controller part of vld_geonoise_policy.pth."
+    }
+  ]
+}

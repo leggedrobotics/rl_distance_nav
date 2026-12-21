@@ -1,0 +1,53 @@
+defaults:
+  - _self_
+  - override hydra/output:  local
+
+# snapshot
+save_snapshot: false
+load_snap: ""
+
+# replay buffer
+num_workers: 16
+batch_size: 48
+train_steps: 600001
+eval_freq: 250
+always_save: False
+
+# misc
+seed: 1
+device: cuda
+
+# experiment
+experiment: dist_decoder_conf_small_100max
+wandbuser: 
+wandbproject: 
+
+# data
+dataset: "hm3"
+datapath: path/to/train_episodes
+valpath: path/to/val_episodes
+datatype: ".mp4"
+doaug: "rctraj"
+n_prev: 0
+max_dist: 100
+negative_mining: 0.05
+is_quasimetric: False
+confidence_params: [3, 30]
+next_max_dist: 1
+normalize_img: True
+
+agent:
+  _target_: models.classic_decoder_conf.DistanceConfidenceModel
+  dino_model_name: dinov2-small
+  device: ${device}
+  lr: 5e-5
+  decoder_layers: 4
+  freeze_encoder: True
+  freeze_decoder: False
+  use_relu: False
+  scheduler_config:
+    scheduler: "cosine"
+    epochs: ${eval:"int((${train_steps} - 1) / ${eval_freq})"}
+    eta_min: 1e-6
+    warmup: True
+    warmup_epochs: 10

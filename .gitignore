@@ -1,0 +1,35 @@
+# Datasets, downloaded policies and experiment outputs
+data/
+/models/
+outputs/
+wandb/
+
+# Ignore Python cache and compiled files
+**/__pycache__/
+**.pyc
+**.pyo
+**.pyd
+
+# Ignore Jupyter Notebook files and checkpoints
+**/.ipynb_checkpoints
+*.ipynb_checkpoints
+*.checkpoint.ipynb
+*.nbconvert.ipynb
+
+# Ignore Jupyter Lab specific files
+.jupyterlab-workspace
+*.jupyterlab-workspace
+
+# Ignore environment files (optional but recommended)
+**/.env
+**/.venv
+**/env/
+**/venv/
+
+**/.savedmodels/
+**/*.egg-info/
+
+# Ignore vsCode settings
+.vscode/
+
+.DS_Store

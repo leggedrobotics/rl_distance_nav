@@ -1,0 +1,33 @@
+save_snapshot: false
+load_snap: ''
+num_workers: 16
+batch_size: 32
+train_steps: 200001
+eval_freq: 100
+always_save: false
+seed: 1
+device: cuda
+experiment: train_vint_og_max50
+wandbuser: null
+wandbproject: null
+dataset: hm3
+datapath: data/hm3d/episodes/train_episodes
+valpath: data/hm3d/episodes/val_episodes
+datatype: .mp4
+doaug: rctraj
+n_prev: 5
+max_dist: 50
+negative_mining: false
+is_quasimetric: false
+next_max_dist: 5
+agent:
+  _target_: models.vint.vint.ViNT
+  device: ${device}
+  lr: 0.0001
+  obs_encoder: efficientnet-b0
+  mha_num_attention_layers: 4
+  scheduler_config:
+    scheduler: cosine
+    epochs: ${eval:"int((${train_steps} - 1) / ${eval_freq})"}
+    warmup: true
+    warmup_epochs: 5

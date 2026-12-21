@@ -1,0 +1,49 @@
+defaults:
+  - _self_
+  - override hydra/output:  local
+
+# snapshot
+save_snapshot: false
+load_snap: ""
+
+# replay buffer
+num_workers: 16
+batch_size: 32 
+train_steps: 200001
+eval_freq: 100
+always_save: False
+
+# misc
+seed: 1
+device: cuda
+
+# experiment
+experiment: train_vint_og_max50
+wandbuser: 
+wandbproject: 
+
+# data
+dataset: "hm3"
+datapath: path/to/train_episodes
+valpath: path/to/val_episodes
+datatype: ".mp4" # [.mp4, .png, .jpg]
+doaug: "rctraj"
+n_prev: 5
+max_dist: 50
+negative_mining: 0
+is_quasimetric: False
+confidence_params: null
+next_max_dist: 5
+normalize_img: True
+
+agent:
+  _target_: models.vint.vint.ViNT
+  device: ${device}
+  lr: 1e-4
+  obs_encoder: "efficientnet-b0"
+  mha_num_attention_layers: 4
+  scheduler_config:
+    scheduler: "cosine"
+    epochs: ${eval:"int((${train_steps} - 1) / ${eval_freq})"}
+    warmup: True
+    warmup_epochs: 5

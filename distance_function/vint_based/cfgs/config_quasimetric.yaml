@@ -1,0 +1,54 @@
+defaults:
+  - _self_
+  - override hydra/output:  local
+
+# snapshot
+save_snapshot: false
+load_snap: ""
+
+# replay buffer
+num_workers: 16
+batch_size: 32 
+train_steps: 400001
+eval_freq: 100
+
+# misc
+seed: 1
+device: cuda
+always_save: True
+
+# experiment
+experiment: quasi_max100
+wandbuser: 
+wandbproject: 
+
+# data
+dataset: "hm3"
+datapath: path/to/train_episodes
+valpath: path/to/val_episodes
+datatype: ".mp4" # [.mp4, .png, .jpg]
+doaug: "rctraj"
+n_prev: 0
+max_dist: 100
+negative_mining: 0
+is_quasimetric: True
+confidence_params: null
+next_max_dist: 5
+normalize_img: True
+
+agent:
+  _target_: models.quasimetric_model.QuasimetricDistanceModel
+  device: ${device}
+  lr: 1e-4
+  distance_type: "iqe"
+  distance_kwargs:
+    dim_per_component: 64
+  freeze_encoder: False
+  encoder_type: dinov2-base
+  pretrained: False
+  scheduler_config:
+    scheduler: "cosine"
+    epochs: ${eval:"int((${train_steps} - 1) / ${eval_freq})"}
+    eta_min: 1e-6
+    warmup: True
+    warmup_epochs: 5

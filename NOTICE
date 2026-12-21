@@ -1,0 +1,36 @@
+VLD is released under the MIT License (see LICENSE).
+Copyright (c) 2025 ETH Zurich, Lazar Milikic
+
+The following components retain their original licenses.
+
+The VIP submodule, VIP-derived code and VIP-derived weights
+(vip-resnet50-nav and vip_geonoise_policy) are licensed under CC BY-NC 4.0.
+The adapted files under distance_function/ are
+  vint_based/{__init__,train,trainer}.py
+  vint_based/utils/{data_loaders,logger,utils}.py
+  geodistance_correlation.py and geodistance_correlation_video.py
+  noise_distance_function/data_loader.py
+VIP by Ma et al. (2023), copyright Meta Platforms, Inc. and affiliates.
+https://github.com/facebookresearch/vip/blob/main/LICENSE
+
+Habitat-Lab and the Habitat Baselines code adapted in ros2/agent/ are
+licensed under MIT. Copyright Meta Platforms, Inc. and affiliates.
+https://github.com/facebookresearch/habitat-lab
+
+The ViNT model code in distance_function/vint_based/models/vint/ is MIT.
+Copyright (c) 2023 Dhruv Shah, Ajay Sridhar, Nitish Dashora, Kyle Stachowicz,
+Kevin Black, Noriaki Hirose, Sergey Levine.
+https://github.com/robodhruv/visualnav-transformer
+
+torch-quasimetric is licensed under BSD-3-Clause. Copyright (c) 2022 Tongzhou Wang.
+
+The DINOv2 backbone and CLIP ViT-B/32 text encoder are loaded from Hugging Face.
+VLD_all.pt, VLD_synthetic.pt, dist_decoder_conf_100max.pt, vld_geonoise_policy.pth
+and vld_geonoise_conf_policy.pth also contain unmodified DINOv2 weights.
+VLD_all.pt and VLD_synthetic.pt also contain unmodified CLIP text encoder weights.
+These weights retain their original licenses.
+
+DINOv2 (Apache-2.0)
+https://github.com/facebookresearch/dinov2/blob/main/LICENSE
+CLIP ViT-B/32 text encoder (MIT, Copyright (c) 2021 OpenAI)
+https://github.com/openai/CLIP/blob/main/LICENSE

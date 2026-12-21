@@ -1,0 +1,63 @@
+defaults:
+  - _self_
+  - override hydra/output: local
+
+# snapshot
+save_snapshot: false
+load_snap: ""
+
+# replay buffer
+num_workers: 16
+batch_size: 48
+train_steps: 300001
+eval_freq: 100
+always_save: False
+
+# misc
+seed: 1
+device: cuda
+
+# experiment
+experiment: multiview_small_vld_conf_100max
+wandbuser:
+wandbproject:
+
+# data
+dataset: "hm3"
+datapath: path/to/train_episodes
+valpath: path/to/val_episodes
+datatype: ".mp4&.txt" # [.mp4, .mp4&.txt, .png, .jpg]
+doaug: "rctraj"
+n_prev: 4
+max_dist: 100
+negative_mining: 0
+is_quasimetric: False
+confidence_params: [4, 40]
+next_max_dist: 5
+normalize_img: True
+
+agent:
+  _target_: models.vld_multiview.MultiViewVLDConfidence
+  dino_model_name: dinov2-small
+  device: ${device}
+  clip_version: "openai/clip-vit-base-patch32"
+  lr: 5e-5
+  view_att_layers: 1
+  decoder_layers: 4
+  freeze_encoder: True
+  freeze_clip: True
+  freeze_decoder: False
+  use_relu: False
+  text_tokens_len: 32
+  use_positional: True
+  use_modality: True
+  max_views: ${eval:"${n_prev} + 1"}
+  use_view_attention: True
+  use_view_positional: True
+  temporal_only: True
+  scheduler_config:
+    scheduler: "cosine"
+    epochs: ${eval:"int((${train_steps} - 1) / ${eval_freq})"}
+    eta_min: 1e-6
+    warmup: True
+    warmup_epochs: 5

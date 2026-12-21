@@ -1,0 +1,36 @@
+[project]
+name = "rl_distance_nav"
+version = "0.1.0"
+description = "Simple venv setup"
+requires-python = "==3.12.*"
+dependencies = [
+    #"habitat-sim",
+    "vip",
+    #"habitat-lab",
+    #"habitat-baselines",
+    "gym",
+    "attrs",
+    "omegaconf==2.3.0",
+    "hydra-core==1.3.2",
+    "distance_model",
+    "torchqmet",
+    "transformers==4.55.0",
+    "warmup-scheduler",
+    "efficientnet-pytorch",
+    "numpy<2",
+    "einops",
+    "clip",
+    "grad-cam",
+]
+
+[tool.uv.sources]
+vip = { path = "../vip", editable = true }
+habitat-lab = { path = "../habitat-lab/habitat-lab", editable = true }
+habitat-baselines = { path = "../habitat-lab/habitat-baselines", editable = true }
+distance_model = { path = "../distance_function", editable = true }
+torchqmet = { path = "../torch-quasimetric", editable = true }
+clip = { git = "https://github.com/openai/CLIP.git" }
+
+[[tool.uv.index]]
+name = "nvidia"
+url = "https://pypi.nvidia.com"

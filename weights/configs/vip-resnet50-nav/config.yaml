@@ -1,0 +1,26 @@
+save_snapshot: false
+load_snap: ''
+num_workers: 16
+batch_size: 32
+train_steps: 120001
+eval_freq: 10000
+task_type: man
+seed: 1
+device: cuda
+experiment: train_vip
+wandbuser: null
+wandbproject: null
+dataset: hm3
+datapath: data/hm3d/episodes/train_episodes
+valpath: data/hm3d/episodes/val_episodes
+datatype: .mp4
+doaug: rctraj
+agent:
+  _target_: vip.VIP
+  device: ${device}
+  lr: 0.0001
+  hidden_dim: 1024
+  size: 50
+  l2weight: 0.001
+  l1weight: 0.001
+  num_negatives: 3
